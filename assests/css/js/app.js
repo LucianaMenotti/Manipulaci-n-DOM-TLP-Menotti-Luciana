@@ -104,7 +104,6 @@ formularioPersonaje.addEventListener("submit", (evento) => {
   // Limpiamos los campos del formulario para una nueva entrada
   formularioPersonaje.reset();
 });
-
 // FUNCIONALIDAD 3: Eliminar personaje utilizando delegación de eventos
 contenedorCards.addEventListener("click", (evento) => {
   // Comprobamos si el elemento clickeado es el botón eliminar
