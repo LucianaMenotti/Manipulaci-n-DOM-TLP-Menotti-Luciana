@@ -75,3 +75,54 @@ btnFiltro.addEventListener("click", () => {
 });
 
 renderizarCards(personajes);
+
+// Referencia al formulario del DOM
+const formularioPersonaje = document.getElementById("formulario-personaje");
+
+// FUNCIONALIDAD 2: Formulario para agregar personaje
+formularioPersonaje.addEventListener("submit", (evento) => {
+  // Evitamos que la página se recargue (comportamiento por defecto del submit)
+  evento.preventDefault();
+
+  // Capturamos los valores ingresados por el usuario
+  const inputNombre = document.getElementById("nombre").value.trim();
+  const inputImagen = document.getElementById("imagen").value.trim();
+
+  // Creamos el nuevo objeto personaje con un ID único basado en el tiempo actual
+  const nuevoPersonaje = {
+    id: Date.now(),
+    nombre: inputNombre,
+    imagen: inputImagen,
+  };
+
+  // Lo agregamos a nuestro arreglo original (fuente de verdad)
+  personajes.push(nuevoPersonaje);
+
+  // Volvemos a renderizar la lista completa actualizada
+  renderizarCards(personajes);
+
+  // Limpiamos los campos del formulario para una nueva entrada
+  formularioPersonaje.reset();
+});
+
+// FUNCIONALIDAD 3: Eliminar personaje utilizando delegación de eventos
+contenedorCards.addEventListener("click", (evento) => {
+  // Comprobamos si el elemento clickeado es el botón eliminar
+  if (evento.target.classList.contains("btn-eliminar")) {
+    // Obtenemos el ID guardado en el atributo data-id (lo convertimos a número)
+    const idAEliminar = Number(evento.target.dataset.id);
+
+    // Buscamos el índice del personaje dentro de nuestro arreglo fuente de verdad
+    const indice = personajes.findIndex(
+      (personaje) => personaje.id === idAEliminar,
+    );
+
+    // Si lo encuentra, lo removemos del arreglo original
+    if (indice !== -1) {
+      personajes.splice(indice, 1);
+    }
+
+    // Volvemos a renderizar la lista actualizada en el DOM
+    renderizarCards(personajes);
+  }
+});
