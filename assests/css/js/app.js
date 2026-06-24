@@ -52,7 +52,7 @@ function renderizarCards(lista) {
                     <img src="${imagen}" class="card-img-top" alt="${nombre}">
                     <div class="card-body d-flex flex-column justify-content-between">
                         <h5 class="card-title">${nombre}</h5>
-                        <button class="btn btn-btn-dark btn-sm w-100 mt-2 btn-eliminar" data-id="${id}">
+                        <button class="btn btn-danger btn-sm w-100 mt-2 btn-eliminar" data-id="${id}">
                             Eliminar
                         </button>
                     </div>
@@ -103,25 +103,4 @@ formularioPersonaje.addEventListener("submit", (evento) => {
 
   // Limpiamos los campos del formulario para una nueva entrada
   formularioPersonaje.reset();
-});
-// FUNCIONALIDAD 3: Eliminar personaje utilizando delegación de eventos
-contenedorCards.addEventListener("click", (evento) => {
-  // Comprobamos si el elemento clickeado es el botón eliminar
-  if (evento.target.classList.contains("btn-eliminar")) {
-    // Obtenemos el ID guardado en el atributo data-id (lo convertimos a número)
-    const idAEliminar = Number(evento.target.dataset.id);
-
-    // Buscamos el índice del personaje dentro de nuestro arreglo fuente de verdad
-    const indice = personajes.findIndex(
-      (personaje) => personaje.id === idAEliminar,
-    );
-
-    // Si lo encuentra, lo removemos del arreglo original
-    if (indice !== -1) {
-      personajes.splice(indice, 1);
-    }
-
-    // Volvemos a renderizar la lista actualizada en el DOM
-    renderizarCards(personajes);
-  }
 });
