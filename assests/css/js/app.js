@@ -30,3 +30,48 @@ const personajes = [
       "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/5-abraxas.jpg",
   },
 ];
+
+// Referencias a los elementos del DOM
+const contenedorCards = document.getElementById("contenedor-cards");
+const inputFiltro = document.getElementById("input-filtro");
+const btnFiltro = document.getElementById("btn-filtro");
+
+/**
+ * Función encargada de renderizar las cards en el DOM
+ * @param {Array} lista - Arreglo de personajes a mostrar
+ */
+function renderizarCards(lista) {
+  contenedorCards.innerHTML = "";
+
+  lista.forEach((personaje) => {
+    const { id, nombre, imagen } = personaje;
+
+    const cardHTML = `
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="${imagen}" class="card-img-top" alt="${nombre}">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <h5 class="card-title">${nombre}</h5>
+                        <button class="btn btn-danger btn-sm w-100 mt-2 btn-eliminar" data-id="${id}">
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+    contenedorCards.innerHTML += cardHTML;
+  });
+}
+
+btnFiltro.addEventListener("click", () => {
+  const textoBusqueda = inputFiltro.value.toLowerCase().trim();
+
+  const personajesFiltrados = personajes.filter((personaje) =>
+    personaje.nombre.toLowerCase().includes(textoBusqueda),
+  );
+
+  renderizarCards(personajesFiltrados);
+});
+
+renderizarCards(personajes);
