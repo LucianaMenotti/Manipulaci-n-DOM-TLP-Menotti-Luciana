@@ -52,7 +52,7 @@ function renderizarCards(lista) {
                     <img src="${imagen}" class="card-img-top" alt="${nombre}">
                     <div class="card-body d-flex flex-column justify-content-between">
                         <h5 class="card-title">${nombre}</h5>
-                        <button class="btn btn-danger btn-sm w-100 mt-2 btn-eliminar" data-id="${id}">
+                        <button class="btn btn-btn-dark btn-sm w-100 mt-2 btn-eliminar" data-id="${id}">
                             Eliminar
                         </button>
                     </div>
